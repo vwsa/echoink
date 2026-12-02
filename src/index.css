@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Nordic Light × Bauhaus Functionalism (Default) */
+.bh-theme-light {
+  --bh-bg: #F6F6F3;
+  --bh-card: #FFFFFF;
+  --bh-subtle: #F1F2EE;
+  --bh-secondary: #E6E8E4;
+  --bh-border: #E0E2DD;
+  --bh-border-strong: #C2C6BE;
+  --bh-ink: #242826;
+  --bh-muted: #6A706C;
+  --bh-red: #B06B5E;      /* Muted Nordic Terracotta */
+  --bh-blue: #4C6B82;     /* Nordic Fjord Slate Blue */
+  --bh-blue-fg: #FFFFFF;
+  --bh-ochre: #A68A56;    /* Warm Oat / Driftwood */
+  --bh-green: #537A67;    /* Nordic Sage Pine */
+  --bh-slate: #6D7B86;
+  --bh-plum: #7E6F7D;
+  --bh-shadow: 0 1px 2px rgba(36, 40, 38, 0.035);
+}
+
+/* Nordic Dark (Matching Desaturated Mineral Night Palette) */
+.bh-theme-dark {
+  --bh-bg: #1B1E1D;
+  --bh-card: #222624;
+  --bh-subtle: #282D2B;
+  --bh-secondary: #313734;
+  --bh-border: #343A37;
+  --bh-border-strong: #4E5652;
+  --bh-ink: #E6E8E4;
+  --bh-muted: #98A09C;
+  --bh-red: #CA8679;
+  --bh-blue: #7FA0B8;
+  --bh-blue-fg: #181C1B;
+  --bh-ochre: #C7AB75;
+  --bh-green: #7BA892;
+  --bh-slate: #8FA0AC;
+  --bh-plum: #A695A4;
+  --bh-shadow: none;
+}
+
+.bh-shell {
+  min-height: 100vh;
+  background: var(--bh-bg);
+  color: var(--bh-ink);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.bh-card {
+  background: var(--bh-card);
+  border: 1px solid var(--bh-border);
+  border-radius: 8px;
+  box-shadow: var(--bh-shadow);
+}
+
+.bh-inset {
+  background: var(--bh-subtle);
+  border: 1px solid var(--bh-border);
+  border-radius: 6px;
+}
+
+.bh-divider {
+  border-color: var(--bh-border);
+}
+
+.bh-muted {
+  color: var(--bh-muted);
+}
+
+.bh-accent-error { border-left: 3px solid var(--bh-red); }
+.bh-accent-primary { border-left: 3px solid var(--bh-blue); }
+.bh-accent-warning { border-left: 3px solid var(--bh-ochre); }
+.bh-accent-success { border-left: 3px solid var(--bh-green); }
+
+.bh-hl {
+  border-bottom: 2px solid;
+  padding: 1px 2px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.bh-hl:hover {
+  background: color-mix(in srgb, var(--bh-ink) 6%, transparent);
+}
+.bh-hl.active {
+  background: color-mix(in srgb, var(--bh-blue) 12%, transparent);
+}
+.bh-hl-grammar { border-color: var(--bh-red); }
+.bh-hl-lexis { border-color: var(--bh-blue); }
+.bh-hl-idiom { border-color: var(--bh-ochre); }
+.bh-hl-coherence { border-color: var(--bh-slate); }
+.bh-hl-accuracy { border-color: var(--bh-plum); }
+
+.bh-blur {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter 0.18s ease;
+}
+
+.bh-btn {
+  border: 1px solid var(--bh-border);
+  background: var(--bh-card);
+  color: var(--bh-ink);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+}
+.bh-btn:hover:not(:disabled) {
+  border-color: var(--bh-border-strong);
+  background: var(--bh-subtle);
+}
+.bh-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bh-btn-solid {
+  border: 1px solid var(--bh-ink);
+  background: var(--bh-ink);
+  color: var(--bh-card);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+.bh-btn-solid:hover:not(:disabled) { opacity: 0.88; }
+.bh-btn-solid:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.bh-btn-primary {
+  border: 1px solid var(--bh-blue);
+  background: var(--bh-blue);
+  color: var(--bh-blue-fg);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+.bh-btn-primary:hover:not(:disabled) { opacity: 0.9; }
+.bh-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.bh-tint-error {
+  background: color-mix(in srgb, var(--bh-red) 6%, var(--bh-card));
+  border-color: color-mix(in srgb, var(--bh-red) 34%, var(--bh-border));
+}
+.bh-tint-success {
+  background: color-mix(in srgb, var(--bh-green) 6%, var(--bh-card));
+  border-color: color-mix(in srgb, var(--bh-green) 34%, var(--bh-border));
+}
+.bh-tint-primary {
+  background: color-mix(in srgb, var(--bh-blue) 6%, var(--bh-card));
+  border-color: color-mix(in srgb, var(--bh-blue) 34%, var(--bh-border));
+}
+.bh-tint-warning {
+  background: color-mix(in srgb, var(--bh-ochre) 7%, var(--bh-card));
+  border-color: color-mix(in srgb, var(--bh-ochre) 34%, var(--bh-border));
+}
+
+.bh-fade {
+  animation: bhFade 0.15s ease-out;
+}
+@keyframes bhFade {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
